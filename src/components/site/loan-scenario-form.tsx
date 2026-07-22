@@ -3,6 +3,7 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { z } from "zod";
 import { loanScenarioSchema } from "@/lib/validations/schemas";
@@ -69,26 +70,41 @@ export function LoanScenarioForm({
     form.reset();
   }
 
-  if (submitted) {
-    return (
-      <Card className="border-ledger/40 bg-ledger/5">
-        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-          <CheckCircle2 className="h-10 w-10 text-ledger" />
-          <p className="font-display text-xl font-semibold text-ink">Scenario received</p>
-          <p className="max-w-sm text-sm text-slate">
-            Thank you — your loan scenario has been logged. A dedicated specialist will
-            follow up by phone or email within one business day.
-          </p>
-          <Button variant="outline" className="mt-2" onClick={() => setSubmitted(false)}>
-            Submit another scenario
-          </Button>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
-    <Card>
+    <AnimatePresence mode="wait">
+      {submitted ? (
+        <motion.div
+          key="success"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Card className="border-ledger/40 bg-ledger/5">
+            <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+              <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1, type: "spring", stiffness: 200, damping: 14 }}>
+                <CheckCircle2 className="h-10 w-10 text-ledger" />
+              </motion.div>
+              <p className="font-display text-xl font-semibold text-ink">Scenario received</p>
+              <p className="max-w-sm text-sm text-slate">
+                Thank you — your loan scenario has been logged. A dedicated specialist will
+                follow up by phone or email within one business day.
+              </p>
+              <Button variant="outline" className="mt-2" onClick={() => setSubmitted(false)}>
+                Submit another scenario
+              </Button>
+            </CardContent>
+          </Card>
+        </motion.div>
+      ) : (
+        <motion.div
+          key="form"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+      <Card>
       {!compact && (
         <CardHeader>
           <CardTitle>{title}</CardTitle>
@@ -200,6 +216,9 @@ export function LoanScenarioForm({
           </form>
         </Form>
       </CardContent>
-    </Card>
+      </Card>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

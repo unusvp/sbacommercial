@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CtaBand } from "@/components/site/cta-band";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
   title: "Loan Comparison Center",
@@ -58,7 +59,7 @@ export default function LoanComparisonPage() {
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Eyebrow>Loan Comparison Center</Eyebrow>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold text-ink sm:text-5xl">
             Compare Your Financing Options
@@ -67,12 +68,12 @@ export default function LoanComparisonPage() {
             Every financing structure trades off rate, speed, down payment, and
             flexibility differently. Here&apos;s how the major options stack up.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-6xl space-y-14 px-4 py-16 sm:px-6 lg:px-8">
         {comparisons.map((c) => (
-          <div key={c.title}>
+          <Reveal key={c.title} amount={0.1}>
             <h2 className="font-display text-2xl font-semibold text-ink">{c.title}</h2>
             <div className="mt-4 overflow-hidden rounded-md border border-rule">
               <Table>
@@ -94,7 +95,7 @@ export default function LoanComparisonPage() {
                 </TableBody>
               </Table>
             </div>
-          </div>
+          </Reveal>
         ))}
       </section>
 

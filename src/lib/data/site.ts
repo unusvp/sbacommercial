@@ -20,7 +20,6 @@ export const navigation = {
   resources: [
     { name: "Resource Library", href: "/resources" },
     { name: "SBA Qualification Center", href: "/qualification" },
-    { name: "Calculators", href: "/calculators" },
     { name: "FAQs", href: "/faq" },
     { name: "Success Stories", href: "/success-stories" },
   ],

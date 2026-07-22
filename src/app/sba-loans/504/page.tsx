@@ -5,6 +5,8 @@ import { CtaBand } from "@/components/site/cta-band";
 import { LoanScenarioForm } from "@/components/site/loan-scenario-form";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { getFaqTopic } from "@/lib/data/faqs";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 
 export const metadata: Metadata = {
   title: "SBA 504 Loans | Requirements, Structure & Rates",
@@ -25,7 +27,7 @@ export default function Sba504Page() {
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Eyebrow>SBA Loan Programs · 504</Eyebrow>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold text-ink sm:text-5xl">
             SBA 504 Loans
@@ -34,29 +36,31 @@ export default function Sba504Page() {
             Long-term, fixed-rate financing for owner-occupied commercial real
             estate and major fixed-asset equipment purchases.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-        <div className="space-y-12">
-          <div>
+        <StaggerGroup className="space-y-12" amount={0.05}>
+          <StaggerItem>
             <Eyebrow>Owner-Occupied Property Requirements</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Ideal For</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <StaggerGroup className="mt-5 grid gap-3 sm:grid-cols-2">
               {idealFor.map((u) => (
-                <div key={u} className="flex items-center gap-2.5 rounded-md border border-rule bg-card p-4 text-sm text-charcoal">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brass" /> {u}
-                </div>
+                <StaggerItem key={u}>
+                  <div className="flex items-center gap-2.5 rounded-md border border-rule bg-card p-4 text-sm text-charcoal">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brass" /> {u}
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
             <p className="mt-4 text-sm text-slate">
               Businesses must generally occupy at least 51% of the property for
               existing buildings (60% for new construction) to qualify for 504
               financing.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>SBA 504 Structure</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">How SBA 504 Loans Are Structured</h2>
             <div className="mt-5 rounded-md border border-rule bg-card">
@@ -67,9 +71,9 @@ export default function Sba504Page() {
                 </div>
               ))}
             </div>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>SBA 504 vs Conventional Loans</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Why Choose 504 Over Conventional</h2>
             <ul className="mt-5 space-y-2.5 text-sm text-charcoal">
@@ -77,9 +81,9 @@ export default function Sba504Page() {
               <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brass" /> Long-term fixed rate on the CDC debenture portion (10, 20, or 25-year terms)</li>
               <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brass" /> Preserves working capital that a larger conventional down payment would tie up</li>
             </ul>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Equipment Financing</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Major Equipment Purchases</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate">
@@ -91,10 +95,10 @@ export default function Sba504Page() {
               </a>{" "}
               to estimate payments.
             </p>
-          </div>
+          </StaggerItem>
 
           {faq && (
-            <div>
+            <StaggerItem>
               <Eyebrow>FAQs</Eyebrow>
               <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 504 FAQs</h2>
               <Accordion type="single" collapsible className="mt-4">
@@ -105,13 +109,13 @@ export default function Sba504Page() {
                   </AccordionItem>
                 ))}
               </Accordion>
-            </div>
+            </StaggerItem>
           )}
-        </div>
+        </StaggerGroup>
 
-        <div className="lg:sticky lg:top-28 lg:h-fit">
+        <Reveal direction="right" className="lg:sticky lg:top-28 lg:h-fit">
           <LoanScenarioForm title="Check Your SBA 504 Eligibility" />
-        </div>
+        </Reveal>
       </section>
 
       <CtaBand />

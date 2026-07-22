@@ -5,6 +5,8 @@ import { CtaBand } from "@/components/site/cta-band";
 import { LoanScenarioForm } from "@/components/site/loan-scenario-form";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { getFaqTopic } from "@/lib/data/faqs";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 
 export const metadata: Metadata = {
   title: "SBA 7(a) Loans | Requirements, Process & Rates",
@@ -34,7 +36,7 @@ export default function Sba7aPage() {
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Eyebrow>SBA Loan Programs · 7(a)</Eyebrow>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold text-ink sm:text-5xl">
             SBA 7(a) Loans
@@ -43,24 +45,26 @@ export default function Sba7aPage() {
             The SBA&apos;s most flexible financing program — a single loan structure
             that can fund almost any legitimate business purpose, up to $5 million.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-        <div className="space-y-12">
-          <div>
+        <StaggerGroup className="space-y-12" amount={0.05}>
+          <StaggerItem>
             <Eyebrow>What It's Used For</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 7(a) Loan Uses</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <StaggerGroup className="mt-5 grid gap-3 sm:grid-cols-2">
               {uses.map((u) => (
-                <div key={u} className="flex items-center gap-2.5 rounded-md border border-rule bg-card p-4 text-sm text-charcoal">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brass" /> {u}
-                </div>
+                <StaggerItem key={u}>
+                  <div className="flex items-center gap-2.5 rounded-md border border-rule bg-card p-4 text-sm text-charcoal">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brass" /> {u}
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </StaggerGroup>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Eligibility</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 7(a) Loan Requirements</h2>
             <div className="mt-5 rounded-md border border-rule bg-card">
@@ -71,9 +75,9 @@ export default function Sba7aPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Loan Process</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 7(a) Loan Process</h2>
             <div className="mt-5 space-y-4">
@@ -87,9 +91,9 @@ export default function Sba7aPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Rates</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 7(a) Interest Rates</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate">
@@ -101,10 +105,10 @@ export default function Sba7aPage() {
               </a>{" "}
               to estimate payments under different rate scenarios.
             </p>
-          </div>
+          </StaggerItem>
 
           {faq && (
-            <div>
+            <StaggerItem>
               <Eyebrow>FAQs</Eyebrow>
               <h2 className="mt-2 font-display text-2xl font-semibold text-ink">SBA 7(a) FAQs</h2>
               <Accordion type="single" collapsible className="mt-4">
@@ -115,13 +119,13 @@ export default function Sba7aPage() {
                   </AccordionItem>
                 ))}
               </Accordion>
-            </div>
+            </StaggerItem>
           )}
-        </div>
+        </StaggerGroup>
 
-        <div className="lg:sticky lg:top-28 lg:h-fit">
+        <Reveal direction="right" className="lg:sticky lg:top-28 lg:h-fit">
           <LoanScenarioForm title="Check Your SBA 7(a) Eligibility" />
-        </div>
+        </Reveal>
       </section>
 
       <CtaBand />

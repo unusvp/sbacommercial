@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CtaBand } from "@/components/site/cta-band";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { HoverLift } from "@/components/motion/hover-lift";
 
 export const metadata: Metadata = {
   title: "SBA Qualification Center",
@@ -23,7 +26,7 @@ export default function QualificationPage() {
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Eyebrow>SBA Qualification Center</Eyebrow>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold text-ink sm:text-5xl">
             Do You Qualify for an SBA Loan?
@@ -32,21 +35,25 @@ export default function QualificationPage() {
             SBA eligibility looks at several factors together — no single number
             disqualifies you on its own. Here&apos;s what lenders evaluate.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2">
+        <StaggerGroup className="grid gap-6 sm:grid-cols-2">
           {sections.map((s, i) => (
-            <Card key={s.title}>
-              <CardHeader>
-                <span className="font-mono-num text-xs text-brass-2">QUAL-{String(i + 1).padStart(2, "0")}</span>
-                <CardTitle className="mt-1">{s.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-0 text-sm text-slate">{s.body}</CardContent>
-            </Card>
+            <StaggerItem key={s.title}>
+              <HoverLift>
+                <Card className="h-full">
+                  <CardHeader>
+                    <span className="font-mono-num text-xs text-brass-2">QUAL-{String(i + 1).padStart(2, "0")}</span>
+                    <CardTitle className="mt-1">{s.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-0 text-sm text-slate">{s.body}</CardContent>
+                </Card>
+              </HoverLift>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </section>
 
       <CtaBand title="Not Sure Where You Stand?" description="Submit your scenario and a specialist will give you an honest read on eligibility." />

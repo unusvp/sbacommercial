@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { ContactForm } from "@/components/site/contact-form";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -11,20 +13,24 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <Eyebrow>Contact</Eyebrow>
-      <h1 className="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl">Get in Touch</h1>
-      <p className="mt-4 max-w-xl text-slate">
-        Have a question before you apply? Reach out directly and a loan specialist
-        will get back to you within one business day.
-      </p>
+      <Reveal>
+        <Eyebrow>Contact</Eyebrow>
+        <h1 className="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl">Get in Touch</h1>
+        <p className="mt-4 max-w-xl text-slate">
+          Have a question before you apply? Reach out directly and a loan specialist
+          will get back to you within one business day.
+        </p>
+      </Reveal>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-6">
-          <ContactCard icon={Phone} title="Call Us" value="(800) 555-1234" href="tel:18005551234" />
-          <ContactCard icon={Mail} title="Email Us" value="scenarios@sbacommercialloans.com" href="mailto:scenarios@sbacommercialloans.com" />
-          <ContactCard icon={MapPin} title="Coverage" value="Licensed to lend nationwide" />
-        </div>
-        <ContactForm />
+        <StaggerGroup className="space-y-6">
+          <StaggerItem><ContactCard icon={Phone} title="Call Us" value="(800) 555-1234" href="tel:18005551234" /></StaggerItem>
+          <StaggerItem><ContactCard icon={Mail} title="Email Us" value="scenarios@sbacommercialloans.com" href="mailto:scenarios@sbacommercialloans.com" /></StaggerItem>
+          <StaggerItem><ContactCard icon={MapPin} title="Coverage" value="Licensed to lend nationwide" /></StaggerItem>
+        </StaggerGroup>
+        <Reveal direction="right" delay={0.1}>
+          <ContactForm />
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/reveal";
 
 export function CtaBand({
   title = "Ready to Explore Your Financing Options?",
@@ -18,7 +19,7 @@ export function CtaBand({
 }) {
   return (
     <section className="bg-ink">
-      <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <p className="font-mono-num text-xs uppercase tracking-[0.25em] text-brass">Start Today</p>
         <h2 className="mt-4 font-display text-3xl font-semibold text-parchment sm:text-4xl">
           {title}
@@ -32,7 +33,7 @@ export function CtaBand({
             <Link href={secondaryHref}>{secondaryLabel}</Link>
           </Button>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

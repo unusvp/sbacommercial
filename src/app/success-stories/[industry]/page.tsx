@@ -7,35 +7,40 @@ import { CtaBand } from "@/components/site/cta-band";
 import { Card, CardContent } from "@/components/ui/card";
 import { industries, getIndustry } from "@/lib/data/industries";
 import { formatCurrency } from "@/lib/utils";
+import { Reveal } from "@/components/motion/reveal";
+
+type PageParams = { industry: string };
 
 export function generateStaticParams() {
   return industries.map((i) => ({ industry: i.slug }));
 }
 
-export function generateMetadata({ params }: { params: { industry: string } }): Metadata {
-  const i = getIndustry(params.industry);
+export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
+  const { industry: slug } = await params;
+  const i = getIndustry(slug);
   if (!i) return {};
   return { title: `${i.name} Success Story` };
 }
 
-export default function SuccessStoryPage({ params }: { params: { industry: string } }) {
-  const industry = getIndustry(params.industry);
+export default async function SuccessStoryPage({ params }: { params: Promise<PageParams> }) {
+  const { industry: slug } = await params;
+  const industry = getIndustry(slug);
   if (!industry) notFound();
   const { successStory } = industry;
 
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Eyebrow>{industry.category} Success Story</Eyebrow>
           <h1 className="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl">
             {successStory.name}
           </h1>
           <p className="mt-2 text-slate">{successStory.location}</p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <Reveal as="section" className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <Card className="border-ledger/30 bg-ledger/5">
           <CardContent className="pt-8">
             <Quote className="h-8 w-8 text-ledger" />
@@ -56,7 +61,7 @@ export default function SuccessStoryPage({ params }: { params: { industry: strin
         <Link href={`/business-loans/${industry.slug}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brass-2">
           See {industry.name} Financing Details <ArrowRight className="h-3.5 w-3.5" />
         </Link>
-      </section>
+      </Reveal>
 
       <CtaBand />
     </>

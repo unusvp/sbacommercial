@@ -1,14 +1,14 @@
 "use client";
 import * as React from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, Phone, User } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Calculator, ChevronDown, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@/components/ui/sheet";
 import { navigation } from "@/lib/data/site";
-import { useAuth } from "@/lib/auth/mock-auth";
 import { Separator } from "@/components/ui/separator";
 
 const menus: { label: string; items: { name: string; href: string }[] }[] = [
@@ -19,11 +19,15 @@ const menus: { label: string; items: { name: string; href: string }[] }[] = [
 ];
 
 export function Navbar() {
-  const { user, logout } = useAuth();
   const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-parchment/95 backdrop-blur supports-[backdrop-filter]:bg-parchment/90">
+    <motion.header
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-40 border-b border-rule bg-parchment/95 backdrop-blur supports-[backdrop-filter]:bg-parchment/90"
+    >
       <div className="hidden items-center justify-between border-b border-rule/70 bg-ink px-4 py-1.5 text-xs text-parchment/80 lg:flex">
         <p className="font-mono-num tracking-wide">
           LEDGER · $150K&nbsp;–&nbsp;$200M+ FINANCING · 30+ YEARS COMMERCIAL LENDING
@@ -40,9 +44,13 @@ export function Navbar() {
 
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex flex-col leading-none">
-          <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+          <motion.span
+            whileHover={{ x: 2 }}
+            transition={{ duration: 0.2 }}
+            className="font-display text-2xl font-semibold tracking-tight text-ink"
+          >
             SBACommercialLoans<span className="text-brass">.com</span>
-          </span>
+          </motion.span>
           <span className="mt-0.5 font-mono-num text-[10px] uppercase tracking-[0.2em] text-slate">
             Commercial &amp; SBA Financing
           </span>
@@ -52,10 +60,14 @@ export function Navbar() {
           {menus.map((menu) => (
             <DropdownMenu key={menu.label}>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-1 rounded-sm px-3 py-2 text-sm font-medium text-ink hover:text-brass-2 focus:outline-none">
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-1 rounded-sm px-3 py-2 text-sm font-medium text-ink hover:text-brass-2 focus:outline-none"
+                >
                   {menu.label}
                   <ChevronDown className="h-3.5 w-3.5" />
-                </button>
+                </motion.button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-64">
                 {menu.items.map((item) => (
@@ -67,6 +79,12 @@ export function Navbar() {
             </DropdownMenu>
           ))}
           <Link
+            href="/calculators"
+            className="flex items-center gap-1.5 rounded-sm px-3 py-2 text-sm font-medium text-ink hover:text-brass-2"
+          >
+            <Calculator className="h-3.5 w-3.5" /> Calculators
+          </Link>
+          <Link
             href="/about"
             className="rounded-sm px-3 py-2 text-sm font-medium text-ink hover:text-brass-2"
           >
@@ -75,25 +93,6 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <User className="h-4 w-4" /> {user.name.split(" ")[0]}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard">Dashboard</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => logout()}>Log out</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/login">Log In</Link>
-            </Button>
-          )}
           <Button variant="brass" size="sm" asChild>
             <Link href="/apply">Apply Online</Link>
           </Button>
@@ -101,9 +100,24 @@ export function Navbar() {
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <button className="rounded-sm p-2 text-ink lg:hidden" aria-label="Open menu">
-              <Menu className="h-6 w-6" />
-            </button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              className="rounded-sm p-2 text-ink lg:hidden"
+              aria-label="Open menu"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={open ? "open" : "closed"}
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="block"
+                >
+                  <Menu className="h-6 w-6" />
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
           </SheetTrigger>
           <SheetContent>
             <p className="font-display text-lg font-semibold text-ink">Menu</p>
@@ -126,23 +140,14 @@ export function Navbar() {
                 </div>
               ))}
               <SheetClose asChild>
+                <Link href="/calculators" className="flex items-center gap-1.5 text-sm font-medium text-ink">
+                  <Calculator className="h-4 w-4" /> Calculators
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
                 <Link href="/about" className="text-sm font-medium text-ink">About</Link>
               </SheetClose>
               <Separator />
-              {user ? (
-                <div className="flex flex-col gap-2">
-                  <SheetClose asChild>
-                    <Link href="/dashboard" className="text-sm font-medium text-ink">Dashboard</Link>
-                  </SheetClose>
-                  <button onClick={() => { logout(); setOpen(false); }} className="text-left text-sm text-slate">
-                    Log out
-                  </button>
-                </div>
-              ) : (
-                <SheetClose asChild>
-                  <Link href="/login" className="text-sm font-medium text-ink">Log In</Link>
-                </SheetClose>
-              )}
               <SheetClose asChild>
                 <Button variant="brass" asChild>
                   <Link href="/apply">Apply Online</Link>
@@ -152,6 +157,6 @@ export function Navbar() {
           </SheetContent>
         </Sheet>
       </div>
-    </header>
+    </motion.header>
   );
 }

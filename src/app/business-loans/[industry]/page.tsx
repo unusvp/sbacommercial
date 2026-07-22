@@ -9,13 +9,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { industries, getIndustry } from "@/lib/data/industries";
 import { formatCurrency } from "@/lib/utils";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+
+type PageParams = { industry: string };
 
 export function generateStaticParams() {
   return industries.map((i) => ({ industry: i.slug }));
 }
 
-export function generateMetadata({ params }: { params: { industry: string } }): Metadata {
-  const industry = getIndustry(params.industry);
+export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
+  const { industry: slug } = await params;
+  const industry = getIndustry(slug);
   if (!industry) return {};
   return {
     title: `${industry.name} SBA Loans`,
@@ -23,8 +28,9 @@ export function generateMetadata({ params }: { params: { industry: string } }): 
   };
 }
 
-export default function IndustryPage({ params }: { params: { industry: string } }) {
-  const industry = getIndustry(params.industry);
+export default async function IndustryPage({ params }: { params: Promise<PageParams> }) {
+  const { industry: slug } = await params;
+  const industry = getIndustry(slug);
   if (!industry) notFound();
 
   const related = industries.filter((i) => i.category === industry.category && i.slug !== industry.slug).slice(0, 4);
@@ -32,7 +38,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
   return (
     <>
       <section className="border-b border-rule bg-parchment-2 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Badge variant="outline" className="font-mono-num">{industry.ledgerCode}</Badge>
             <span className="text-xs uppercase tracking-widest text-slate">{industry.category}</span>
@@ -46,12 +52,12 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             <Stat label="Typical Down Payment" value={industry.typicalDownPayment} />
             <Stat label="Avg. Time to Close" value={industry.avgTimeToClose} />
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-        <div className="space-y-12">
-          <div>
+        <StaggerGroup className="space-y-12" amount={0.05}>
+          <StaggerItem>
             <Eyebrow>Financing Structure</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
               How a Typical {industry.name.replace(/s$/, "")} Deal Is Structured
@@ -64,9 +70,9 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                 </div>
               ))}
             </div>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Industry Challenges</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
               What Lenders Look At Closely
@@ -78,9 +84,9 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                 </li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
-          <div>
+          <StaggerItem>
             <Eyebrow>Documents Needed</Eyebrow>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
               Prepare These Before You Apply
@@ -92,28 +98,30 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                 </li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
-          <Card className="border-ledger/30 bg-ledger/5">
-            <CardContent className="pt-6">
-              <Quote className="h-6 w-6 text-ledger" />
-              <p className="mt-3 font-display text-xl leading-snug text-ink">
-                &ldquo;{industry.successStory.quote}&rdquo;
-              </p>
-              <div className="mt-4 flex items-center justify-between text-sm">
-                <div>
-                  <p className="font-semibold text-ink">{industry.successStory.name}</p>
-                  <p className="text-slate">{industry.successStory.location}</p>
-                </div>
-                <p className="font-mono-num text-ledger">
-                  {formatCurrency(industry.successStory.amount, { compact: true })} financed
+          <StaggerItem>
+            <Card className="border-ledger/30 bg-ledger/5">
+              <CardContent className="pt-6">
+                <Quote className="h-6 w-6 text-ledger" />
+                <p className="mt-3 font-display text-xl leading-snug text-ink">
+                  &ldquo;{industry.successStory.quote}&rdquo;
                 </p>
-              </div>
-            </CardContent>
-          </Card>
+                <div className="mt-4 flex items-center justify-between text-sm">
+                  <div>
+                    <p className="font-semibold text-ink">{industry.successStory.name}</p>
+                    <p className="text-slate">{industry.successStory.location}</p>
+                  </div>
+                  <p className="font-mono-num text-ledger">
+                    {formatCurrency(industry.successStory.amount, { compact: true })} financed
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
           {related.length > 0 && (
-            <div>
+            <StaggerItem>
               <Eyebrow>Related Industries</Eyebrow>
               <div className="mt-4 flex flex-wrap gap-3">
                 {related.map((r) => (
@@ -126,17 +134,17 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                   </Link>
                 ))}
               </div>
-            </div>
+            </StaggerItem>
           )}
-        </div>
+        </StaggerGroup>
 
-        <div className="lg:sticky lg:top-28 lg:h-fit">
+        <Reveal direction="right" className="lg:sticky lg:top-28 lg:h-fit">
           <LoanScenarioForm
             title={`Get Pre-Qualified for a ${industry.name.replace(/s$/, "")} Loan`}
             description="Tell us about your transaction and a specialist will follow up within one business day."
             defaultIndustry={industry.name}
           />
-        </div>
+        </Reveal>
       </section>
 
       <CtaBand />

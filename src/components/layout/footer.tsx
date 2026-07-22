@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { navigation } from "@/lib/data/site";
+import { Reveal } from "@/components/motion/reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 
 export function Footer() {
   return (
     <footer className="border-t border-rule-dark bg-ink text-parchment">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
-          <div className="col-span-2">
+        <StaggerGroup className="grid grid-cols-2 gap-10 md:grid-cols-6">
+          <StaggerItem className="col-span-2">
             <span className="font-display text-xl font-semibold">
               SBACommercialLoans<span className="text-brass">.com</span>
             </span>
@@ -27,15 +29,23 @@ export function Footer() {
                 <MapPin className="h-4 w-4" /> Licensed to lend nationwide
               </p>
             </div>
-          </div>
+          </StaggerItem>
 
-          <FooterCol title="Loan Programs" items={navigation.programs} />
-          <FooterCol title="Business Loans" items={navigation.businessLoans} />
-          <FooterCol title="Real Estate" items={navigation.realEstate} />
-          <FooterCol title="Resources" items={navigation.resources} />
-        </div>
+          <StaggerItem>
+            <FooterCol title="Loan Programs" items={navigation.programs} />
+          </StaggerItem>
+          <StaggerItem>
+            <FooterCol title="Business Loans" items={navigation.businessLoans} />
+          </StaggerItem>
+          <StaggerItem>
+            <FooterCol title="Real Estate" items={navigation.realEstate} />
+          </StaggerItem>
+          <StaggerItem>
+            <FooterCol title="Resources" items={navigation.resources} />
+          </StaggerItem>
+        </StaggerGroup>
 
-        <div className="ledger-row-dark mt-12 grid grid-cols-2 gap-6 py-8 text-sm md:grid-cols-4">
+        <Reveal className="ledger-row-dark mt-12 grid grid-cols-2 gap-6 py-8 text-sm md:grid-cols-4">
           {[
             ["Broker Center", "/broker-center"],
             ["Success Stories", "/success-stories"],
@@ -46,7 +56,7 @@ export function Footer() {
               {name}
             </Link>
           ))}
-        </div>
+        </Reveal>
 
         <div className="mt-8 border-t border-parchment/15 pt-8 text-xs leading-relaxed text-parchment/55">
           <p>
